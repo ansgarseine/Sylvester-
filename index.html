@@ -203,6 +203,17 @@
                 font-size: clamp(2.8rem, 13vw, 6.5rem);
             }
         }
+        #remaining {
+            font-size: clamp(1.6rem, 6vw, 5rem);
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            color: #ffd57a;
+            margin-top: 1vh;
+            text-shadow: 0 0 18px rgba(255, 190, 80, 0.55);
+        }
+        /* dunkler Hintergrund bis in den Randbereich */
+        :root { color-scheme: dark; }
+        html { background-color: #03040b; }
     </style>
 </head>
 <body>
@@ -212,6 +223,7 @@
     <div id="display-container">
         <div id="clock-view">
             <div id="time">--:--:--</div>
+            <div id="remaining"></div>
             <div id="date">Bitte in Safari oder Chrome öffnen</div>
         </div>
 
@@ -635,6 +647,14 @@
                 const hh = String(hours).padStart(2, '0');
                 const mm = String(minutes).padStart(2, '0');
                 const ss = String(seconds).padStart(2, '0');
+
+                const left = Math.ceil((new Date(2027, 0, 1) - now) / 1000);
+                const pad = function(n) { return String(n).padStart(2, '0'); };
+                const days = Math.floor(left / 86400);
+                document.getElementById('remaining').textContent = left > 0
+                    ? 'Noch ' + (days ? days + ' T ' : '') + pad(Math.floor(left / 3600) % 24) + ':' +
+                      pad(Math.floor(left / 60) % 60) + ':' + pad(left % 60)
+                    : '';
 
                 timeEl.textContent = hh + ':' + mm + ':' + ss;
                 dateEl.textContent = formatGermanDate(now);
